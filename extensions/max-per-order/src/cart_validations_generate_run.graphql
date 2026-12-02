@@ -1,0 +1,23 @@
+# Only what the rule needs: a Function's input query has a cost budget,
+# and every extra field makes each cart and checkout interaction slower.
+query CartValidationsGenerateRunInput {
+  cart {
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            id
+            title
+            # Integer metafield the merchant fills on the products to protect
+            # (definition: Settings > Custom data > Products, namespace "custom", key "max_per_order").
+            maxPerOrder: metafield(namespace: "custom", key: "max_per_order") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+}

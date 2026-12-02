@@ -1,0 +1,52 @@
+# Shopify app configuration (Shopify CLI). Link it to your own app with:
+#   shopify app config link
+# then deploy the configuration and the extensions with:
+#   shopify app deploy
+# Docs: https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration
+
+client_id = "REPLACE_WITH_YOUR_CLIENT_ID"
+name = "Restock Alerts"
+application_url = "https://restock-alerts.example.com/app"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[access_scopes]
+# Least privilege: read the catalog and stock, and run an app proxy. Nothing else.
+scopes = "read_products,read_inventory,write_app_proxy"
+# Shopify-managed installation: scopes are granted at install time, the app then uses
+# token exchange (no OAuth redirect flow to maintain).
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = ["https://restock-alerts.example.com/auth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+  # Declared here (app-specific subscriptions), so they are managed by Shopify for every
+  # shop and are not deleted after repeated delivery failures like API-created ones.
+  [[webhooks.subscriptions]]
+  topics = ["inventory_levels/update"]
+  uri = "/webhooks"
+  # Smaller payload. updated_at always changes, so Shopify never drops a delivery as an identical repeat.
+  include_fields = ["inventory_item_id", "location_id", "available", "updated_at"]
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled", "app/scopes_update"]
+  uri = "/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/webhooks"
+
+[app_proxy]
+# https://{store}/apps/restock/* -> {application host}/proxy/*
+url = "/proxy"
+prefix = "apps"
+subpath = "restock"
+
+[pos]
+embedded = false

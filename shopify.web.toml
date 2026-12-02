@@ -1,0 +1,8 @@
+# Tells `shopify app dev` how to start the backend (one process serves the
+# embedded page, the API, the app proxy routes and the webhooks).
+name = "restock-alerts"
+roles = ["frontend", "backend"]
+webhooks_path = "/webhooks"
+
+[commands]
+dev = "npm run dev"

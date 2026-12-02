@@ -1,0 +1,89 @@
+{%- comment -%}
+  "Back in stock" form for the product page (theme app extension, Online Store 2.0).
+  The merchant adds it in the theme editor: no theme code to edit, removed cleanly with the app.
+
+  Only sold-out variants are listed. The form posts to the app proxy (/apps/restock/subscribe):
+  same origin as the shop, and Shopify signs the request for the app.
+{%- endcomment -%}
+
+{%- capture sold_out_options -%}
+  {%- for variant in product.variants -%}
+    {%- unless variant.available -%}
+      <option
+        value="{{ variant.id }}"
+        {% if variant.id == product.selected_or_first_available_variant.id %}selected{% endif %}
+      >
+        {{- variant.title | escape -}}
+      </option>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if sold_out_options != blank -%}
+  <restock-alert
+    class="restock-alert"
+    data-endpoint="{{ block.settings.proxy_path | default: 'apps/restock' }}/subscribe"
+    data-msg-success="{{ 'restock.success' | t | escape }}"
+    data-msg-available="{{ 'restock.available' | t | escape }}"
+    data-msg-invalid="{{ 'restock.invalid_email' | t | escape }}"
+    data-msg-busy="{{ 'restock.too_many' | t | escape }}"
+    data-msg-error="{{ 'restock.error' | t | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <p class="restock-alert__title">{{ block.settings.heading | escape }}</p>
+    <p class="restock-alert__text">{{ block.settings.description | escape }}</p>
+
+    <form class="restock-alert__form" novalidate>
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="variant_id" value="{{ product.variants.first.id }}">
+      {%- else -%}
+        <label class="restock-alert__label" for="RestockVariant-{{ block.id }}">{{ 'restock.variant' | t }}</label>
+        <select class="restock-alert__input" id="RestockVariant-{{ block.id }}" name="variant_id">
+          {{- sold_out_options -}}
+        </select>
+      {%- endif -%}
+
+      <label class="restock-alert__label" for="RestockEmail-{{ block.id }}">{{ 'restock.email' | t }}</label>
+      <input
+        class="restock-alert__input"
+        id="RestockEmail-{{ block.id }}"
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+        {% if customer %}value="{{ customer.email | escape }}"{% endif %}
+      >
+
+      {%- comment -%} Honeypot: invisible to people, filled by bots. The app ignores those requests. {%- endcomment -%}
+      <div class="restock-alert__hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <button class="restock-alert__button" type="submit">{{ block.settings.button_label | escape }}</button>
+      <p class="restock-alert__message" role="status" aria-live="polite"></p>
+    </form>
+  </restock-alert>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Back in stock alert",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "javascript": "notify-me.js",
+  "stylesheet": "notify-me.css",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sold out" },
+    { "type": "text", "id": "description", "label": "Text", "default": "Leave your e-mail and we will let you know when it is back." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Notify me" },
+    {
+      "type": "text",
+      "id": "proxy_path",
+      "label": "App proxy path",
+      "default": "apps/restock",
+      "info": "Change it only if the app proxy URL was renamed in Settings > Apps."
+    }
+  ]
+}
+{% endschema %}

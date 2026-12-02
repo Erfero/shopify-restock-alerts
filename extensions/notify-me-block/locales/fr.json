@@ -1,0 +1,11 @@
+{
+  "restock": {
+    "variant": "Variante",
+    "email": "Adresse e-mail",
+    "success": "Merci ! Nous vous écrirons dès que l'article sera de retour.",
+    "available": "Bonne nouvelle : l'article est de nouveau disponible. Rechargez la page pour l'acheter.",
+    "invalid_email": "Merci d'entrer une adresse e-mail valide.",
+    "too_many": "Trop de tentatives. Réessayez dans une minute.",
+    "error": "Une erreur est survenue. Merci de réessayer."
+  }
+}

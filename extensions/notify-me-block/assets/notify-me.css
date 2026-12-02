@@ -1,0 +1,11 @@
+.restock-alert { display: block; margin: 1.5rem 0; padding: 1.25rem; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 8px; }
+.restock-alert__title { margin: 0 0 0.25rem; font-weight: 600; }
+.restock-alert__text { margin: 0 0 1rem; opacity: 0.8; }
+.restock-alert__form { display: grid; gap: 0.5rem; }
+.restock-alert__label { font-size: 0.875rem; }
+.restock-alert__input { width: 100%; min-height: 44px; padding: 0 0.75rem; font: inherit; border: 1px solid rgba(0, 0, 0, 0.3); border-radius: 4px; }
+.restock-alert__button { min-height: 44px; font: inherit; cursor: pointer; border: 0; border-radius: 4px; background: #111; color: #fff; }
+.restock-alert__button:disabled { opacity: 0.6; cursor: progress; }
+.restock-alert__message { margin: 0; min-height: 1.25rem; font-size: 0.875rem; }
+.restock-alert__message--error { color: #b3261e; }
+.restock-alert__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
