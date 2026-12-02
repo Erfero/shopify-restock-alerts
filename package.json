@@ -1,0 +1,43 @@
+{
+  "name": "shopify-restock-alerts",
+  "version": "1.0.0",
+  "description": "Shopify back-in-stock alerts: app proxy subscriptions, idempotent inventory webhooks, retry queue, expiring offline tokens and a checkout validation function.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx scripts/demo.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-app",
+    "webhooks",
+    "graphql",
+    "shopify-functions"
+  ],
+  "author": "Erfero Keoula",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0",
+    "jose": "^6.2.19",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
