@@ -1,6 +1,5 @@
 # Restock Alerts: a Shopify back-in-stock app, built for reliability
 
-[![CI](https://github.com/Erfero/shopify-restock-alerts/actions/workflows/ci.yml/badge.svg)](https://github.com/Erfero/shopify-restock-alerts/actions/workflows/ci.yml)
 ![Node 22+](https://img.shields.io/badge/node-22%2B-339933)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Admin API 2026-10](https://img.shields.io/badge/Shopify%20Admin%20API-2026--10-95bf47)
